@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Pan/Tilt Control</title>
+<style>
+  :root {
+    color-scheme: dark;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #121212;
+    color: #eee;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px 60px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+    text-align: center;
+  }
+  .card {
+    background: #1e1e1e;
+    border: 1px solid #2c2c2c;
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  input[type="text"] {
+    width: 100%;
+    font-size: 1.05rem;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #3a3a3a;
+    background: #111;
+    color: #eee;
+    outline: none;
+  }
+  input[type="text"]:focus {
+    border-color: #4a90e2;
+  }
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #666;
+    flex: 0 0 auto;
+    box-shadow: 0 0 6px rgba(0,0,0,0.4);
+    transition: background 0.2s ease;
+  }
+  .dot.online {
+    background: #3ddc84;
+    box-shadow: 0 0 8px #3ddc8480;
+  }
+  .dot.offline {
+    background: #e24a4a;
+    box-shadow: 0 0 8px #e24a4a80;
+  }
+  .status-text {
+    font-size: 0.95rem;
+    color: #ccc;
+  }
+  .axis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .axis-header label {
+    margin-bottom: 0;
+  }
+  .readout {
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #4a90e2;
+    min-width: 3.5ch;
+    text-align: right;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 44px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+    background: #333;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 32px;
+    height: 32px;
+    margin-top: -12px;
+    border-radius: 50%;
+    background: #4a90e2;
+    border: 3px solid #dbe9fb;
+  }
+  input[type="range"]::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+    background: #333;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #4a90e2;
+    border: 3px solid #dbe9fb;
+  }
+  .subline {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #888;
+    font-variant-numeric: tabular-nums;
+  }
+  button.center-btn {
+    width: 100%;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 16px;
+    border-radius: 12px;
+    border: none;
+    background: #4a90e2;
+    color: #fff;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button.center-btn:active {
+    background: #3a78c2;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pan/Tilt Control</h1>
+
+  <div class="card">
+    <label for="ipInput">Device IP / Host</label>
+    <input type="text" id="ipInput" placeholder="192.168.1.42" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="status-row">
+      <div class="dot" id="statusDot"></div>
+      <div class="status-text" id="statusText">Set device IP</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="axis-header">
+      <label for="yawSlider">Yaw</label>
+      <div class="readout" id="yawReadout">90</div>
+    </div>
+    <input type="range" id="yawSlider" min="0" max="180" step="1" value="90">
+    <div class="subline" id="yawSub">current &rarr; target: -- &rarr; --</div>
+  </div>
+
+  <div class="card">
+    <div class="axis-header">
+      <label for="pitchSlider">Pitch</label>
+      <div class="readout" id="pitchReadout">90</div>
+    </div>
+    <input type="range" id="pitchSlider" min="0" max="180" step="1" value="90">
+    <div class="subline" id="pitchSub">current &rarr; target: -- &rarr; --</div>
+  </div>
+
+  <button class="center-btn" id="centerBtn">Center (90 / 90)</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var IP_STORAGE_KEY = "panTiltDeviceIp";
+  var REQUEST_TIMEOUT_MS = 2000;
+  var THROTTLE_MS = 100;
+  var POLL_MS = 1000;
+
+  var ipInput = document.getElementById("ipInput");
+  var statusDot = document.getElementById("statusDot");
+  var statusText = document.getElementById("statusText");
+
+  var axes = {
+    yaw: {
+      slider: document.getElementById("yawSlider"),
+      readout: document.getElementById("yawReadout"),
+      sub: document.getElementById("yawSub"),
+      dragging: false,
+      lastSentValue: null,
+      lastSentTime: 0,
+      pendingValue: null,
+      timerId: null
+    },
+    pitch: {
+      slider: document.getElementById("pitchSlider"),
+      readout: document.getElementById("pitchReadout"),
+      sub: document.getElementById("pitchSub"),
+      dragging: false,
+      lastSentValue: null,
+      lastSentTime: 0,
+      pendingValue: null,
+      timerId: null
+    }
+  };
+
+  var centerBtn = document.getElementById("centerBtn");
+
+  // ---- Diagnostic logging ----
+  var lastMsg = null;
+  var repeatCount = 0;
+
+  function dlog(msg) {
+    var prefix = "[panTilt] " + new Date().toISOString().slice(11, 19) + " ";
+    if (msg === lastMsg) {
+      repeatCount++;
+      if (repeatCount % 10 === 0) {
+        console.log(prefix + msg + " (x" + repeatCount + ")");
+      }
+      return;
+    }
+    lastMsg = msg;
+    repeatCount = 1;
+    console.log(prefix + msg);
+  }
+
+  // Renders a caught fetch error as "<name>: <message>", except AbortError
+  // (our timeout signal) which is shown as the plain word "timeout".
+  function describeError(err) {
+    if (err && err.name === "AbortError") {
+      return "timeout";
+    }
+    var name = (err && err.name) || "Error";
+    var message = (err && err.message) || String(err);
+    return name + ": " + message;
+  }
+
+  // Maps a caught fetch error to the short reason shown in the status text.
+  function shortReason(err) {
+    if (err && err.name === "AbortError") {
+      return "timeout";
+    }
+    if (err && typeof err.httpStatus === "number") {
+      return "HTTP " + err.httpStatus;
+    }
+    return "network error";
+  }
+
+  // Checks an HTTP response for ok/non-ok; on non-ok, logs the body and
+  // rejects with an Error carrying httpStatus for shortReason() to read.
+  function handleResponse(url, res) {
+    if (res.ok) {
+      return res;
+    }
+    return res.text().then(function (body) {
+      dlog("HTTP " + res.status + " from " + url + ": " + body);
+      var err = new Error("HTTP " + res.status);
+      err.httpStatus = res.status;
+      throw err;
+    });
+  }
+
+  function getDeviceIp() {
+    return (ipInput.value || "").trim();
+  }
+
+  var deviceOnline = null;  // null = unknown (no poll/send has completed yet)
+
+  function setOnline(isOnline, reason) {
+    if (!getDeviceIp()) {
+      statusDot.className = "dot offline";
+      statusText.textContent = "Set device IP";
+      return;
+    }
+    if (isOnline) {
+      if (deviceOnline !== true) {
+        dlog("device online");
+      }
+      deviceOnline = true;
+      statusDot.className = "dot online";
+      statusText.textContent = "Connected";
+    } else {
+      if (deviceOnline !== false) {
+        dlog("device offline");
+      }
+      deviceOnline = false;
+      statusDot.className = "dot offline";
+      statusText.textContent = reason ? ("Offline — " + reason) : "Offline";
+    }
+  }
+
+  function fetchWithTimeout(url) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () {
+      controller.abort();
+    }, REQUEST_TIMEOUT_MS);
+    return fetch(url, { signal: controller.signal, cache: "no-store" })
+      .then(function (res) {
+        clearTimeout(timer);
+        return res;
+      })
+      .catch(function (err) {
+        clearTimeout(timer);
+        throw err;
+      });
+  }
+
+  function sendAxis(axisName, value) {
+    var ip = getDeviceIp();
+    if (!ip) {
+      setOnline(false);
+      return;
+    }
+    var path = axisName === "yaw" ? "/yaw" : "/pitch";
+    var url = "http://" + ip + path + "?deg=" + encodeURIComponent(value);
+
+    fetchWithTimeout(url)
+      .then(function (res) {
+        return handleResponse(url, res);
+      })
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function () {
+        setOnline(true);
+      })
+      .catch(function (err) {
+        dlog("fetch failed url=" + url + " " + describeError(err));
+        setOnline(false, shortReason(err));
+      });
+  }
+
+  function scheduleSend(axisName, value) {
+    var axis = axes[axisName];
+    axis.pendingValue = value;
+
+    var now = Date.now();
+    var elapsed = now - axis.lastSentTime;
+
+    if (axis.timerId !== null) {
+      // A flush is already scheduled; it will pick up the latest pendingValue.
+      return;
+    }
+
+    if (elapsed >= THROTTLE_MS) {
+      flush(axisName);
+    } else {
+      var wait = THROTTLE_MS - elapsed;
+      axis.timerId = setTimeout(function () {
+        axis.timerId = null;
+        flush(axisName);
+      }, wait);
+    }
+  }
+
+  function flush(axisName) {
+    var axis = axes[axisName];
+    if (axis.pendingValue === null) {
+      return;
+    }
+    var value = axis.pendingValue;
+    axis.pendingValue = null;
+    axis.lastSentValue = value;
+    axis.lastSentTime = Date.now();
+    sendAxis(axisName, value);
+  }
+
+  function flushFinal(axisName) {
+    // Ensure the final value is always sent (trailing send) on release.
+    var axis = axes[axisName];
+    var value = parseInt(axis.slider.value, 10);
+    axis.pendingValue = value;
+    if (axis.timerId !== null) {
+      clearTimeout(axis.timerId);
+      axis.timerId = null;
+    }
+    flush(axisName);
+  }
+
+  Object.keys(axes).forEach(function (axisName) {
+    var axis = axes[axisName];
+
+    axis.slider.addEventListener("input", function () {
+      var value = parseInt(axis.slider.value, 10);
+      axis.readout.textContent = String(value);
+      scheduleSend(axisName, value);
+    });
+
+    axis.slider.addEventListener("pointerdown", function () {
+      axis.dragging = true;
+    });
+
+    var endDrag = function () {
+      if (axis.dragging) {
+        axis.dragging = false;
+        flushFinal(axisName);
+      }
+    };
+
+    axis.slider.addEventListener("pointerup", endDrag);
+    axis.slider.addEventListener("pointercancel", endDrag);
+    axis.slider.addEventListener("change", function () {
+      // Fallback for input types/browsers without full pointer event support.
+      axis.dragging = false;
+      flushFinal(axisName);
+    });
+  });
+
+  centerBtn.addEventListener("click", function () {
+    Object.keys(axes).forEach(function (axisName) {
+      var axis = axes[axisName];
+      axis.dragging = false;
+      axis.slider.value = "90";
+      axis.readout.textContent = "90";
+      if (axis.timerId !== null) {
+        clearTimeout(axis.timerId);
+        axis.timerId = null;
+      }
+      axis.pendingValue = 90;
+      flush(axisName);
+    });
+  });
+
+  function pollStatus() {
+    var ip = getDeviceIp();
+    if (!ip) {
+      setOnline(false);
+      return;
+    }
+    var url = "http://" + ip + "/status";
+
+    fetchWithTimeout(url)
+      .then(function (res) {
+        return handleResponse(url, res);
+      })
+      .then(function (res) {
+        return res.text();
+      })
+      .then(function (bodyText) {
+        var data;
+        try {
+          data = JSON.parse(bodyText);
+        } catch (parseErr) {
+          dlog("bad status JSON: " + parseErr.message);
+          throw parseErr;
+        }
+        return data;
+      })
+      .then(function (data) {
+        setOnline(true);
+        applyStatus(data);
+      })
+      .catch(function (err) {
+        dlog("fetch failed url=" + url + " " + describeError(err));
+        setOnline(false, shortReason(err));
+      });
+  }
+
+  function applyStatus(data) {
+    Object.keys(axes).forEach(function (axisName) {
+      var axis = axes[axisName];
+      var info = data && data[axisName];
+      if (!info) {
+        return;
+      }
+      var current = typeof info.current === "number" ? info.current : null;
+      var target = typeof info.target === "number" ? info.target : null;
+
+      axis.sub.textContent = "current → target: " +
+        (current !== null ? current.toFixed(1) : "--") + " → " +
+        (target !== null ? String(target) : "--");
+
+      if (!axis.dragging && target !== null) {
+        var rounded = Math.round(target);
+        if (String(rounded) !== axis.slider.value) {
+          axis.slider.value = String(rounded);
+          axis.readout.textContent = String(rounded);
+        }
+      }
+    });
+  }
+
+  ipInput.addEventListener("input", function () {
+    localStorage.setItem(IP_STORAGE_KEY, ipInput.value);
+    setOnline(false);
+  });
+
+  var savedIp = localStorage.getItem(IP_STORAGE_KEY);
+  if (savedIp) {
+    ipInput.value = savedIp;
+  }
+
+  setOnline(false);
+  setInterval(pollStatus, POLL_MS);
+  pollStatus();
+})();
+</script>
+</body>
+</html>
