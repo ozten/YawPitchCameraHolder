@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Private: WiFi credentials and anything that embeds them
+TiltShiftPan/secrets.h
+*.bak
+*.bin
+
+# Personal photos (carry location metadata)
+electronics/photos/
+cad/v3/build_photos/
+
+# Local-only
+3dmodels/
+__pycache__/
