@@ -1,15 +1,15 @@
 // WiFi-controlled pan/tilt camera mount on a Seeed XIAO ESP32C3.
-// Bottom servo (GPIO 7) = YAW, top servo (GPIO 21) = PITCH.
+// Bottom servo (GPIO 7, pad D5) = YAW, top servo (GPIO 5, pad D3) = PITCH.
 // A TCP server on port 3000 accepts newline-delimited text commands
 // (YAW <n>, PITCH <n>, STATUS) and the main loop smoothly lerps the
 // servos toward their targets without ever calling delay().
 
 #include <ESP32Servo.h>
 #include <WiFi.h>
-#include <WebServer.h>
 
-const int SERVO_A_PIN = 7;   // bottom servo = YAW
-const int SERVO_B_PIN = 21;  // top servo = PITCH
+const int SERVO_A_PIN = 7;   // bottom servo = YAW (XIAO pad D5)
+const int SERVO_B_PIN = 5;   // top servo = PITCH (XIAO pad D3)
+int pinScanPin = -1;         // diagnostic: pin currently driven by /scanpin, or -1
 
 // Typical hobby-servo pulse range in microseconds.
 // Adjust if your servo's datasheet differs (some are 1000-2000).
@@ -43,7 +43,22 @@ size_t lineLen = 0;
 bool lineOverflow = false;
 
 // ---- HTTP API server ----
-WebServer http(80);
+// A small hand-rolled server instead of the WebServer library: that library
+// serves one connection at a time and waits up to 5 s on a connection that
+// sends nothing (browsers open such spare connections), which stalled every
+// other request and made the web UI report "offline".
+WiFiServer httpServer(80);
+const int HTTP_SLOTS = 4;
+const unsigned long HTTP_IDLE_MS = 400;  // drop connections that send no request
+struct HttpConn {
+  WiFiClient client;
+  unsigned long since;
+  char line[128];
+  size_t len;
+  bool active;
+};
+HttpConn httpConns[HTTP_SLOTS];
+WiFiClient *httpCur = NULL;  // connection being answered
 
 // ---- Motion ----
 const float MAX_LARP_SPEED = 60.0;  // degrees per second
@@ -219,8 +234,12 @@ void pollClient() {
 
 // Sends a JSON body with the CORS header every response must carry.
 void sendJson(int code, const char *json) {
-  http.sendHeader("Access-Control-Allow-Origin", "*");
-  http.send(code, "application/json", json);
+  if (!httpCur) return;
+  const char *reason = code == 200 ? "OK" : code == 400 ? "Bad Request" : "Not Found";
+  httpCur->printf("HTTP/1.1 %d %s\r\nContent-Type: application/json\r\n"
+                  "Access-Control-Allow-Origin: *\r\nContent-Length: %u\r\n"
+                  "Connection: close\r\n\r\n%s",
+                  code, reason, (unsigned)strlen(json), json);
 }
 
 // Validates a "deg" query arg exactly like the TCP parser does: must be
@@ -247,12 +266,11 @@ bool parseDegArg(const char *argStr, long *outVal, const char **errReason) {
 }
 
 // Shared handler for GET /yaw and GET /pitch.
-void handleAxis(const char *axisName, int *targetVar) {
+void handleAxis(const char *axisName, int *targetVar, const char *degArg) {
   httpReqCount++;
-  String argStr = http.arg("deg");
   long val;
   const char *err;
-  if (!parseDegArg(argStr.c_str(), &val, &err)) {
+  if (!parseDegArg(degArg, &val, &err)) {
     Serial.printf("[http] %s ERR %s\n", axisName, err);
     char buf[64];
     snprintf(buf, sizeof(buf), "{\"ok\":false,\"error\":\"%s\"}", err);
@@ -268,14 +286,6 @@ void handleAxis(const char *axisName, int *targetVar) {
   sendJson(200, buf);
 }
 
-void handleYaw() {
-  handleAxis("yaw", &targetYaw);
-}
-
-void handlePitch() {
-  handleAxis("pitch", &targetPitch);
-}
-
 void handleStatus() {
   httpReqCount++;
   char buf[128];
@@ -289,6 +299,100 @@ void handleStatus() {
 void handleNotFound() {
   httpReqCount++;
   sendJson(404, "{\"ok\":false,\"error\":\"not found\"}");
+}
+
+// Diagnostic for tracing a signal wire: GET /scanpin?deg=N moves the YAW
+// output (not the pitch output on GPIO 6) to GPIO N so each pad can be tried
+// in turn. The parameter is called deg only because that is the one
+// argument the request parser extracts. N = -1 restores SERVO_A_PIN.
+void handleScanPin(const char *arg) {
+  static const int allowed[] = {2, 3, 4, 5, 7, 8, 9, 10, 20, 21};
+  int pin = atoi(arg);
+  bool ok = (pin == -1);
+  for (size_t i = 0; i < sizeof(allowed) / sizeof(allowed[0]); i++) {
+    if (pin == allowed[i]) ok = true;
+  }
+  if (!ok || *arg == '\0') {
+    sendJson(400, "{\"ok\":false,\"error\":\"pin not allowed\"}");
+    return;
+  }
+  int oldPin = (pinScanPin >= 0) ? pinScanPin : SERVO_A_PIN;
+  int newPin = (pin >= 0) ? pin : SERVO_A_PIN;
+  yawServo.detach();
+  pinMode(oldPin, OUTPUT);
+  digitalWrite(oldPin, LOW);
+  yawServo.attach(newPin, MIN_US, MAX_US);
+  yawServo.writeMicroseconds(degToUs(currentYaw));
+  pinScanPin = pin;
+  char buf[64];
+  snprintf(buf, sizeof(buf), "{\"ok\":true,\"yawPin\":%d}", newPin);
+  sendJson(200, buf);
+}
+
+// Answers one request line, e.g. "GET /yaw?deg=120 HTTP/1.1".
+void dispatchHttp(char *line) {
+  char *path = strchr(line, ' ');
+  if (!path) { handleNotFound(); return; }
+  path++;
+  char *end = strchr(path, ' ');
+  if (end) *end = '\0';
+  char *query = strchr(path, '?');
+  char deg[12] = "";
+  if (query) {
+    *query++ = '\0';
+    char *d = strstr(query, "deg=");
+    if (d && (d == query || d[-1] == '&')) {
+      d += 4;
+      size_t n = strcspn(d, "&");
+      if (n >= sizeof(deg)) n = sizeof(deg) - 1;
+      memcpy(deg, d, n);
+      deg[n] = '\0';
+    }
+  }
+  if (strcmp(path, "/yaw") == 0) handleAxis("yaw", &targetYaw, deg);
+  else if (strcmp(path, "/pitch") == 0) handleAxis("pitch", &targetPitch, deg);
+  else if (strcmp(path, "/status") == 0) handleStatus();
+  else if (strcmp(path, "/scanpin") == 0) handleScanPin(deg);
+  else handleNotFound();
+}
+
+// Accepts new HTTP connections and serves any that have sent a request
+// line. Never waits: silent connections are dropped after HTTP_IDLE_MS.
+void pollHttp() {
+  for (;;) {
+    WiFiClient nc = httpServer.accept();
+    if (!nc) break;
+    int slot = -1;
+    for (int i = 0; i < HTTP_SLOTS; i++) {
+      if (!httpConns[i].active) { slot = i; break; }
+    }
+    if (slot < 0) { nc.stop(); break; }
+    httpConns[slot].client = nc;
+    httpConns[slot].since = millis();
+    httpConns[slot].len = 0;
+    httpConns[slot].active = true;
+  }
+  for (int i = 0; i < HTTP_SLOTS; i++) {
+    HttpConn &c = httpConns[i];
+    if (!c.active) continue;
+    bool done = false;
+    while (!done && c.client.available()) {
+      char ch = (char)c.client.read();
+      if (ch == '\n' || c.len >= sizeof(c.line) - 1) {
+        c.line[c.len] = '\0';
+        httpCur = &c.client;
+        dispatchHttp(c.line);
+        httpCur = NULL;
+        done = true;
+      } else if (ch != '\r') {
+        c.line[c.len++] = ch;
+      }
+    }
+    if (done || !c.client.connected() || millis() - c.since > HTTP_IDLE_MS) {
+      c.client.stop();
+      c.active = false;
+    }
+  }
 }
 
 void checkWifi() {
@@ -350,6 +454,10 @@ void onWiFiEvent(WiFiEvent_t event, WiFiEventInfo_t info) {
 
 void setup() {
   Serial.begin(115200);
+  // With no serial monitor attached, each USB print otherwise blocks for the
+  // transmit timeout, freezing motion and delaying HTTP replies past the web
+  // UI's 2 s limit. Drop the text instead of waiting.
+  Serial.setTxTimeoutMs(0);
 
   // Reserve LEDC timers for servo PWM before attaching.
   ESP32PWM::allocateTimer(0);
@@ -369,7 +477,7 @@ void setup() {
 
   yawServo.write(90);
   pitchServo.write(90);
-  Serial.println("Servos attached. 7 21");
+  Serial.println("Servos attached. 7 5");
 
   WiFi.mode(WIFI_STA);
   WiFi.setSleep(false);  // modem sleep hurts HTTP latency/reliability
@@ -388,11 +496,7 @@ void setup() {
 
   server.begin();
 
-  http.on("/yaw", handleYaw);
-  http.on("/pitch", handlePitch);
-  http.on("/status", handleStatus);
-  http.onNotFound(handleNotFound);
-  http.begin();
+  httpServer.begin();
   Serial.println("HTTP API on port 80");
 
   lastMotionMs = millis();
@@ -402,7 +506,7 @@ void setup() {
 void loop() {
   checkWifi();
   pollClient();
-  http.handleClient();
+  pollHttp();
   printHeartbeat();
 
   unsigned long now = millis();
