@@ -1,10 +1,13 @@
 # Hardware Notes — YawPitch Camera Mount
 
 Electronics: Seeed XIAO ESP32C3 on an Adafruit Perma-Proto, two servos
-(bottom = YAW on GPIO 7, top = PITCH on GPIO 21), servo power at ~7.4 V.
+(bottom = YAW on GPIO 7 / pad D5, top = PITCH on GPIO 5 / pad D3; frozen 2026-12-04), servo power at ~7.4 V.
 Firmware exposes a TCP line protocol on port 3000 and an HTTP API on port 80
 (see `TiltShiftPan/TiltShiftPan.ino`); a 5-second `[hb]` heartbeat on the
 serial console (115200) reports heap, WiFi, positions, and command counters.
+
+The soldered board as built, a simulation of its power wiring, and the issues found are in
+`electronics/WIRING.md`.
 
 ## Observed problems these TODOs address
 
@@ -25,7 +28,7 @@ serial console (115200) reports heap, WiFi, positions, and command counters.
                                    ├── 470–1000 µF electrolytic + 0.1 µF at the bus
                                    └── single dedicated GND wire to XIAO GND (star point)
 
-XIAO GPIO 7 / GPIO 21 ──(100–330 Ω series)──> servo signal pins
+XIAO GPIO 7 / GPIO 5 ──(100–330 Ω series)──> servo signal pins
 ```
 
 Servo V+ and GND never pass through the proto board or Dupont jumpers;
