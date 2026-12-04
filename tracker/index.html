@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Face Tracker</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
+    font: 15px/1.35 -apple-system, system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+  #stage { position: fixed; inset: 0; }
+  #video, #overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .mirror { transform: scaleX(-1); }
+
+  #hud { position: fixed; left: 0; right: 0; top: 0; display: flex; gap: 10px; align-items: center;
+    padding: calc(env(safe-area-inset-top) + 8px) 12px 8px; background: linear-gradient(#000a, #0000);
+    font-variant-numeric: tabular-nums; pointer-events: none; }
+  #state { font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #555; letter-spacing: .04em; }
+  #state.tracking { background: #1f9d55; }
+  #state.searching { background: #c77700; }
+  #state.hold { background: #2f6fd0; }
+  #state.error { background: #c0392b; }
+  #pos { margin-left: auto; text-shadow: 0 1px 2px #000; }
+  #msg { position: fixed; left: 12px; right: 12px; top: calc(env(safe-area-inset-top) + 46px);
+    color: #ffd27a; text-shadow: 0 1px 2px #000; pointer-events: none; }
+
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; justify-content: center;
+    padding: 10px 12px calc(env(safe-area-inset-bottom) + 10px); background: linear-gradient(#0000, #000a); }
+  button { font: inherit; font-weight: 600; color: #fff; background: #333c; border: 1px solid #fff3;
+    border-radius: 10px; padding: 10px 16px; min-height: 44px; }
+  button.primary { background: #1f9d55; border-color: #1f9d55; }
+  button.primary.on { background: #c0392b; border-color: #c0392b; }
+  button:disabled { opacity: .45; }
+
+  #settings { position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 72px);
+    max-width: 420px; margin: 0 auto; background: #111d; border: 1px solid #fff2; border-radius: 12px;
+    padding: 6px 14px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  #settings[hidden] { display: none; }
+  #settings label { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+  #settings label + label { border-top: 1px solid #fff1; }
+  #settings input[type=checkbox] { width: 22px; height: 22px; }
+  #settings input[type=range] { flex: 1; max-width: 180px; }
+  #settings small { display: block; color: #aaa; padding: 8px 0; border-top: 1px solid #fff1; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="video" class="mirror" playsinline muted autoplay></video>
+  <canvas id="overlay" class="mirror"></canvas>
+</div>
+
+<div id="hud">
+  <span id="state">IDLE</span>
+  <span id="fps"></span>
+  <span id="pos">yaw – · pitch –</span>
+</div>
+<div id="msg"></div>
+
+<div id="settings" hidden>
+  <label>Invert yaw <input type="checkbox" id="invertYaw"></label>
+  <label>Invert pitch <input type="checkbox" id="invertPitch"></label>
+  <label>Mirror preview <input type="checkbox" id="mirror" checked></label>
+  <label>Speed <input type="range" id="gain" min="0.5" max="4" step="0.1" value="2"><span id="gainVal">2.0</span></label>
+  <small>If the mount turns away from your face on one axis, invert that axis.</small>
+</div>
+
+<div id="bar">
+  <button id="startBtn" class="primary">Start</button>
+  <button id="homeBtn" disabled>Set home here</button>
+  <button id="settingsBtn">Settings</button>
+</div>
+
+<script type="module">
+const VISION = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const MODEL = "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite";
+
+// ---- Tuning ----
+const LONG_SIDE_FOV_DEG = 64;   // approx. iPhone front camera, long side of the frame
+const DEADBAND_DEG = 2.5;       // no correction while the face is this close to center
+const MAX_TRACK_SPEED = 40;     // deg/s cap on how fast tracking moves the target
+const FACE_STALE_MS = 300;      // a detection older than this counts as "no face"
+const HOLD_MS = 2000;           // wait this long after losing the face before sweeping
+const SEARCH_ENABLED = false;   // off while tracking is being tuned: the mount just waits when no face is seen
+const SWEEP_RANGE_DEG = 20;     // sweep +/- this far around home, both axes
+const SWEEP_YAW_PERIOD_S = 20;  // one full left-right-left cycle
+const SWEEP_PITCH_PERIOD_S = 52; // different from yaw so the sweep covers the whole area
+const SWEEP_MAX_SPEED = 8;      // deg/s, also the speed of the return to the sweep path
+const TICK_MS = 100;
+const SMOOTHING = 0.5;          // 0..1, weight of the newest detection
+
+const $ = (id) => document.getElementById(id);
+const video = $("video"), overlay = $("overlay"), ctx = overlay.getContext("2d");
+const stateEl = $("state"), posEl = $("pos"), msgEl = $("msg"), fpsEl = $("fps");
+const startBtn = $("startBtn"), homeBtn = $("homeBtn");
+
+// ---- Settings (remembered on this phone) ----
+const saved = JSON.parse(localStorage.getItem("trackerSettings2") || "{}");
+const settings = { invertYaw: false, invertPitch: false, mirror: true, gain: 2, ...saved };
+function applySettings() {
+  $("invertYaw").checked = settings.invertYaw;
+  $("invertPitch").checked = settings.invertPitch;
+  $("mirror").checked = settings.mirror;
+  $("gain").value = settings.gain;
+  $("gainVal").textContent = Number(settings.gain).toFixed(1);
+  video.classList.toggle("mirror", settings.mirror);
+  overlay.classList.toggle("mirror", settings.mirror);
+}
+function readSettings() {
+  settings.invertYaw = $("invertYaw").checked;
+  settings.invertPitch = $("invertPitch").checked;
+  settings.mirror = $("mirror").checked;
+  settings.gain = Number($("gain").value);
+  localStorage.setItem("trackerSettings2", JSON.stringify(settings));
+  applySettings();
+}
+for (const id of ["invertYaw", "invertPitch", "mirror", "gain"]) $(id).addEventListener("input", readSettings);
+$("settingsBtn").addEventListener("click", () => { $("settings").hidden = !$("settings").hidden; });
+applySettings();
+
+// ---- State ----
+let detector = null;
+let running = false;
+let mode = "idle";              // idle | tracking | hold | searching
+let face = null;                // { cx, cy, side, t } in 0..1 frame coordinates, smoothed
+let lastSeen = 0;
+let sweepStart = 0;
+let lastTick = 0;
+const cmd = { yaw: 90, pitch: 90 };     // where we want the mount (fractional degrees)
+const home = { yaw: 90, pitch: 90 };    // center of the search sweep
+const sent = { yaw: null, pitch: null };  // last integer degree the mount accepted
+const busy = { yaw: false, pitch: false };
+let mountError = "";
+let debugText = "";
+const pinnedSince = { yaw: 0, pitch: 0 };  // when an axis started pushing against its 0/180 limit
+
+// Notes when tracking keeps pushing an axis past its end stop, which means
+// that axis is turning the wrong way (or the face is out of reach).
+function checkPinned(axis, err, now) {
+  const pushingOut = (cmd[axis] <= 0 && err < -DEADBAND_DEG) || (cmd[axis] >= 180 && err > DEADBAND_DEG);
+  if (!pushingOut) { pinnedSince[axis] = 0; return ""; }
+  if (!pinnedSince[axis]) pinnedSince[axis] = now;
+  return now - pinnedSince[axis] > 1000
+    ? axis + " is stuck at its limit: tick or untick Invert " + axis + " in Settings. " : "";
+}
+
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+function setMode(m) {
+  mode = m;
+  stateEl.textContent = m.toUpperCase();
+  stateEl.className = m;
+}
+function setMessage(text) { msgEl.textContent = text || ""; }
+
+// ---- Mount ----
+async function getStatus() {
+  const r = await fetch("/api/status", { cache: "no-store" });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || "status " + r.status);
+  return j;
+}
+
+// Sends an axis its new target when the whole-degree value has changed.
+// One request per axis at a time; a failed send is retried on a later tick.
+async function sendAxis(axis) {
+  const deg = Math.round(cmd[axis]);
+  if (busy[axis] || deg === sent[axis]) return;
+  busy[axis] = true;
+  try {
+    const r = await fetch("/api/" + axis + "?deg=" + deg, { cache: "no-store" });
+    if (!r.ok) throw new Error((await r.json()).error || "error " + r.status);
+    sent[axis] = deg;
+    mountError = "";
+  } catch (err) {
+    mountError = "Mount: " + err.message;
+  } finally {
+    busy[axis] = false;
+  }
+}
+
+// ---- Camera and detection ----
+async function startCamera() {
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: false,
+    video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+  });
+  video.srcObject = stream;
+  await video.play();
+}
+
+async function loadDetector() {
+  const { FaceDetector, FilesetResolver } = await import(VISION + "/vision_bundle.mjs");
+  const files = await FilesetResolver.forVisionTasks(VISION + "/wasm");
+  detector = await FaceDetector.createFromOptions(files, {
+    baseOptions: { modelAssetPath: MODEL, delegate: "CPU" },
+    runningMode: "VIDEO",
+    minDetectionConfidence: 0.5,
+  });
+}
+
+let lastVideoTime = -1, frames = 0, fpsSince = performance.now();
+function detectLoop() {
+  requestAnimationFrame(detectLoop);
+  const w = video.videoWidth, h = video.videoHeight;
+  if (!detector || !w || video.currentTime === lastVideoTime) return;
+  lastVideoTime = video.currentTime;
+  const now = performance.now();
+
+  let best = null;
+  for (const d of detector.detectForVideo(video, now).detections) {
+    const b = d.boundingBox;
+    if (b && (!best || b.width * b.height > best.width * best.height)) best = b;
+  }
+  if (best) {
+    const cx = (best.originX + best.width / 2) / w;
+    const cy = (best.originY + best.height / 2) / h;
+    const side = Math.max(best.width, best.height);
+    const fresh = face && now - face.t < FACE_STALE_MS;
+    const k = fresh ? SMOOTHING : 1;
+    face = {
+      cx: fresh ? face.cx + (cx - face.cx) * k : cx,
+      cy: fresh ? face.cy + (cy - face.cy) * k : cy,
+      side: fresh ? face.side + (side - face.side) * k : side,
+      t: now,
+    };
+  }
+  draw(w, h, best ? face : null);
+
+  frames++;
+  if (now - fpsSince > 1000) {
+    fpsEl.textContent = Math.round(frames * 1000 / (now - fpsSince)) + " fps";
+    frames = 0; fpsSince = now;
+  }
+}
+
+function draw(w, h, f) {
+  if (overlay.width !== w || overlay.height !== h) { overlay.width = w; overlay.height = h; }
+  ctx.clearRect(0, 0, w, h);
+  const u = Math.max(w, h) / 320;   // line scale
+
+  // Frame center the tracker aims for.
+  ctx.strokeStyle = "rgba(255,255,255,.55)";
+  ctx.lineWidth = u;
+  ctx.beginPath();
+  ctx.moveTo(w / 2 - 8 * u, h / 2); ctx.lineTo(w / 2 + 8 * u, h / 2);
+  ctx.moveTo(w / 2, h / 2 - 8 * u); ctx.lineTo(w / 2, h / 2 + 8 * u);
+  ctx.stroke();
+
+  if (!f) return;
+  const x = f.cx * w, y = f.cy * h;
+  ctx.strokeStyle = "#39e58c";
+  ctx.lineWidth = 2 * u;
+  ctx.strokeRect(x - f.side / 2, y - f.side / 2, f.side, f.side);
+  ctx.fillStyle = "#39e58c";
+  ctx.beginPath(); ctx.arc(x, y, 2.5 * u, 0, 7); ctx.fill();
+}
+
+// ---- Control loop ----
+function fieldOfView() {
+  const w = video.videoWidth, h = video.videoHeight;
+  const long = Math.max(w, h), short = Math.min(w, h);
+  const half = Math.tan(LONG_SIDE_FOV_DEG / 2 * Math.PI / 180);
+  const shortFov = 2 * Math.atan(half * short / long) * 180 / Math.PI;
+  return w >= h ? { x: LONG_SIDE_FOV_DEG, y: shortFov } : { x: shortFov, y: LONG_SIDE_FOV_DEG };
+}
+
+function moveToward(from, to, maxStep) {
+  return from + clamp(to - from, -maxStep, maxStep);
+}
+
+function tick() {
+  const now = performance.now();
+  const dt = Math.min((now - lastTick) / 1000, 0.5);
+  lastTick = now;
+  if (!running) return;
+
+  if (face && now - face.t < FACE_STALE_MS) {
+    // Tracking: nudge the target toward whatever puts the face at frame center.
+    lastSeen = now;
+    if (mode !== "tracking") setMode("tracking");
+    const fov = fieldOfView();
+    // On this mount, increasing yaw degrees moves the face toward larger x,
+    // so the yaw correction is negative.
+    const errYaw = (0.5 - face.cx) * fov.x * (settings.invertYaw ? -1 : 1);
+    const errPitch = (face.cy - 0.5) * fov.y * (settings.invertPitch ? -1 : 1);
+    const maxStep = MAX_TRACK_SPEED * dt;
+    if (Math.abs(errYaw) > DEADBAND_DEG) cmd.yaw += clamp(errYaw * settings.gain * dt, -maxStep, maxStep);
+    if (Math.abs(errPitch) > DEADBAND_DEG) cmd.pitch += clamp(errPitch * settings.gain * dt, -maxStep, maxStep);
+    debugText = checkPinned("yaw", errYaw, now) + checkPinned("pitch", errPitch, now)
+      + "off-center: yaw " + errYaw.toFixed(0) + "° pitch " + errPitch.toFixed(0) + "°"
+      + (settings.invertYaw ? " · yaw inverted" : "") + (settings.invertPitch ? " · pitch inverted" : "");
+  } else if (!SEARCH_ENABLED || now - lastSeen < HOLD_MS) {
+    // No face: stay put (briefly, when searching is enabled).
+    if (mode !== "hold") setMode("hold");
+    debugText = "";
+  } else {
+    // Search: slow sweep of +/- SWEEP_RANGE_DEG around home on both axes.
+    if (mode !== "searching") { setMode("searching"); sweepStart = now; }
+    const t = (now - sweepStart) / 1000;
+    const wantYaw = home.yaw + SWEEP_RANGE_DEG * Math.sin(2 * Math.PI * t / SWEEP_YAW_PERIOD_S);
+    const wantPitch = home.pitch + SWEEP_RANGE_DEG * Math.sin(2 * Math.PI * t / SWEEP_PITCH_PERIOD_S);
+    cmd.yaw = moveToward(cmd.yaw, wantYaw, SWEEP_MAX_SPEED * dt);
+    cmd.pitch = moveToward(cmd.pitch, wantPitch, SWEEP_MAX_SPEED * dt);
+  }
+
+  cmd.yaw = clamp(cmd.yaw, 0, 180);
+  cmd.pitch = clamp(cmd.pitch, 0, 180);
+  sendAxis("yaw");
+  sendAxis("pitch");
+  posEl.textContent = "yaw " + Math.round(cmd.yaw) + "° · pitch " + Math.round(cmd.pitch) + "°";
+  setMessage(mountError || debugText);
+}
+
+// ---- Start / stop ----
+let wakeLock = null;
+async function keepScreenOn() {
+  try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {}
+}
+document.addEventListener("visibilitychange", () => {
+  if (running && document.visibilityState === "visible") keepScreenOn();
+});
+
+async function start() {
+  startBtn.disabled = true;
+  try {
+    if (!video.srcObject) { setMessage("Starting camera…"); await startCamera(); }
+    if (!detector) { setMessage("Loading face detector…"); await loadDetector(); }
+    setMessage("Contacting mount…");
+    const s = await getStatus();
+    cmd.yaw = home.yaw = sent.yaw = s.yaw.target;
+    cmd.pitch = home.pitch = sent.pitch = s.pitch.target;
+    setMessage("");
+    mountError = "";
+    lastSeen = performance.now();
+    running = true;
+    setMode("hold");
+    startBtn.textContent = "Stop";
+    startBtn.classList.add("on");
+    homeBtn.disabled = false;
+    keepScreenOn();
+  } catch (err) {
+    setMode("error");
+    setMessage(err.name === "NotAllowedError" ? "Camera permission was denied." : "Could not start: " + err.message);
+  }
+  startBtn.disabled = false;
+}
+
+function stop() {
+  running = false;
+  setMode("idle");
+  startBtn.textContent = "Start";
+  startBtn.classList.remove("on");
+  homeBtn.disabled = true;
+  wakeLock?.release().catch(() => {});
+  wakeLock = null;
+}
+
+startBtn.addEventListener("click", () => (running ? stop() : start()));
+homeBtn.addEventListener("click", () => {
+  home.yaw = cmd.yaw;
+  home.pitch = cmd.pitch;
+  setMessage("Home set to yaw " + Math.round(home.yaw) + "°, pitch " + Math.round(home.pitch) + "°");
+});
+
+requestAnimationFrame(detectLoop);
+setInterval(tick, TICK_MS);
+</script>
+</body>
+</html>
