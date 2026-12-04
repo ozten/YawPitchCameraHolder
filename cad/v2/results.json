@@ -1,0 +1,1049 @@
+{
+ "version": "v2",
+ "assumptions": {
+  "filament_density_g_cm3": 1.27,
+  "fill": {
+   "cradle": 0.5751888861808433,
+   "platform": 0.541461293128443,
+   "base": 0.5206990842078705
+  },
+  "phones": {
+   "pixel7": {
+    "l": 155.6,
+    "w": 73.2,
+    "t": 8.7,
+    "mass": 197.0
+   },
+   "iphone16pro": {
+    "l": 149.61,
+    "w": 71.45,
+    "t": 8.25,
+    "mass": 199.0,
+    "lip_over": 2.2,
+    "camera_relief": [
+     47.2,
+     48.5
+    ],
+    "inboard_buttons": [
+     30.6,
+     68.0
+    ]
+   }
+  },
+  "move": {
+   "Pitch": [
+    60,
+    0.26
+   ],
+   "Yaw": [
+    90,
+    0.69
+   ]
+  },
+  "servo_stall_nm": {
+   "Pitch": 0.3334261,
+   "Yaw": 1.0395049
+  }
+ },
+ "pixel7": {
+  "fits": {
+   "interference": [],
+   "interference_unchecked": [],
+   "insert": {
+    "phone into cradle (from above)": {
+     "joint": "Phone seat",
+     "from": 170,
+     "to": 0,
+     "unit": "mm",
+     "stopped_at": 0.005533854166666685,
+     "min_gap_mm": 0.25,
+     "min_gap_pair": [
+      "phone",
+      "phone_cradle"
+     ],
+     "gap_tolerance_mm": 0.1723356028219358,
+     "contact": {
+      "a": "phone:1",
+      "b": "phone_cradle:1",
+      "at": [
+       4.35,
+       -35.35,
+       16.2
+      ]
+     }
+    },
+    "base halves close around the RDM090 (right half along -X)": {
+     "joint": "Base seam",
+     "from": 40,
+     "to": 0,
+     "unit": "mm",
+     "stopped_at": null,
+     "min_gap_mm": 0.09999999999999964,
+     "min_gap_pair": [
+      "rdm090",
+      "servo_base_right"
+     ],
+     "gap_tolerance_mm": 0.1651954916466937
+    },
+    "RDM090 drops into closed base": {
+     "joint": "Yaw servo seat",
+     "from": 45,
+     "to": 0,
+     "unit": "mm",
+     "stopped_at": 0.0078125,
+     "min_gap_mm": 0.1999999999999993,
+     "min_gap_pair": [
+      "rdm090",
+      "servo_base_left"
+     ],
+     "gap_tolerance_mm": 0.1651954916466937,
+     "contact": {
+      "a": "rdm090:1",
+      "b": "servo_base_left:1",
+      "at": [
+       -4.85,
+       -17.5,
+       -16.0
+      ]
+     }
+    },
+    "DM08YY into upright (from the back)": {
+     "joint": "Pitch servo seat",
+     "from": 30,
+     "to": 0,
+     "unit": "mm",
+     "stopped_at": 0.005326704545454544,
+     "min_gap_mm": 0.20000000000000284,
+     "min_gap_pair": [
+      "dm08yy",
+      "yaw_platform"
+     ],
+     "gap_tolerance_mm": 0.15894653189044422,
+     "contact": {
+      "a": "dm08yy:1",
+      "b": "yaw_platform:1",
+      "at": [
+       2.5,
+       -52.0,
+       100.2
+      ]
+     }
+    }
+   }
+  },
+  "physics": {
+   "parts_g": {
+    "servo_base_left": 48.48,
+    "servo_base_right": 48.5,
+    "yaw_platform": 28.46,
+    "phone_cradle": 26.98,
+    "rdm090": 55.0,
+    "rdm_horn": 1.28,
+    "dm08yy": 13.0,
+    "dm_horn": 0.45,
+    "phone": 197.0
+   },
+   "groups": {
+    "fixed": {
+     "mass_g": 151.9773844965081,
+     "com": [
+      -0.028445934315178903,
+      3.7470580988371944,
+      -24.914739429474743
+     ]
+    },
+    "yaw": {
+     "mass_g": 42.73767922197747,
+     "com": [
+      -8.025089707092483e-11,
+      -37.8105185032212,
+      40.72180263981487
+     ]
+    },
+    "pitch": {
+     "mass_g": 224.42922849720995,
+     "com": [
+      -0.6100490716288148,
+      0.20996943930232215,
+      92.64108993372705
+     ]
+    }
+   },
+   "pitch_com_offset_mm": {
+    "x": -0.6100490716288148,
+    "z": -1.358910066272955,
+    "y_from_flange": 42.00996943930232
+   },
+   "static": [
+    {
+     "pitch_deg": -90,
+     "pitch_hold_nm": -0.0029908236614192914,
+     "pitch_shaft_force_n": 2.2008988936421727,
+     "pitch_shaft_bending_nm": 0.09245969526090199,
+     "yaw_shaft_force_n": 2.6200123555843775,
+     "yaw_shaft_bending_nm": 0.01567279019901245,
+     "total_com": [
+      0.7173090619489928,
+      -2.3842444257947664,
+      45.123632582287826
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": -75,
+     "pitch_hold_nm": -0.0025414087880341156,
+     "pitch_shaft_force_n": 2.200898893642158,
+     "pitch_shaft_bending_nm": 0.09245969526090131,
+     "yaw_shaft_force_n": 2.620012355584363,
+     "yaw_shaft_bending_nm": 0.015593270506102194,
+     "total_com": [
+      0.607973054932956,
+      -2.3842444257947664,
+      44.946440100808225
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": -60,
+     "pitch_hold_nm": -0.0019188011056210327,
+     "pitch_shaft_force_n": 2.2008988936421643,
+     "pitch_shaft_bending_nm": 0.09245969526090167,
+     "yaw_shaft_force_n": 2.620012355584369,
+     "yaw_shaft_bending_nm": 0.0155039712374462,
+     "total_com": [
+      0.4565017931569404,
+      -2.3842444257947664,
+      44.80358354765403
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": -45,
+     "pitch_hold_nm": -0.0011654302988286524,
+     "pitch_shaft_force_n": 2.200898893642161,
+     "pitch_shaft_bending_nm": 0.09245969526090157,
+     "yaw_shaft_force_n": 2.620012355584365,
+     "yaw_shaft_bending_nm": 0.015428854598772952,
+     "total_com": [
+      0.2732177927929099,
+      -2.3842444257947664,
+      44.70479836084111
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": -30,
+     "pitch_hold_nm": -0.00033263734313572355,
+     "pitch_shaft_force_n": 2.2008988936421616,
+     "pitch_shaft_bending_nm": 0.09245969526090152,
+     "yaw_shaft_force_n": 2.620012355584366,
+     "yaw_shaft_bending_nm": 0.015388371390461083,
+     "total_com": [
+      0.07061155557451014,
+      -2.3842444257947664,
+      44.656816587600524
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": -15,
+     "pitch_hold_nm": 0.0005228242977827386,
+     "pitch_shaft_force_n": 2.2008988936421665,
+     "pitch_shaft_bending_nm": 0.09245969526090177,
+     "yaw_shaft_force_n": 2.6200123555843717,
+     "yaw_shaft_bending_nm": 0.015393656865577001,
+     "total_com": [
+      -0.13750963825444584,
+      -2.3842444257947664,
+      44.66290810648496
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": 0,
+     "pitch_hold_nm": 0.0013426563268152888,
+     "pitch_shaft_force_n": 2.2008988936421616,
+     "pitch_shaft_bending_nm": 0.09245969526090149,
+     "yaw_shaft_force_n": 2.6200123555843664,
+     "yaw_shaft_bending_nm": 0.015443252651587386,
+     "total_com": [
+      -0.336962673271053,
+      -2.3842444257947664,
+      44.722657790549164
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": 15,
+     "pitch_hold_nm": 0.002070988546019866,
+     "pitch_shaft_force_n": 2.200898893642166,
+     "pitch_shaft_bending_nm": 0.0924596952609016,
+     "yaw_shaft_force_n": 2.6200123555843713,
+     "yaw_shaft_bending_nm": 0.015523540833413048,
+     "total_com": [
+      -0.5141551547506547,
+      -2.3842444257947664,
+      44.831993797565204
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": 30,
+     "pitch_hold_nm": 0.002658186318283541,
+     "pitch_shaft_force_n": 2.2008988936421536,
+     "pitch_shaft_bending_nm": 0.09245969526090102,
+     "yaw_shaft_force_n": 2.6200123555843584,
+     "yaw_shaft_bending_nm": 0.015612728171323812,
+     "total_com": [
+      -0.6570117079048361,
+      -2.3842444257947664,
+      44.98346505934122
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": 45,
+     "pitch_hold_nm": 0.0030642330858168592,
+     "pitch_shaft_force_n": 2.200898893642158,
+     "pitch_shaft_bending_nm": 0.09245969526090136,
+     "yaw_shaft_force_n": 2.620012355584363,
+     "yaw_shaft_bending_nm": 0.015686964360677475,
+     "total_com": [
+      -0.7557968947177568,
+      -2.3842444257947664,
+      45.16674905970526
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": 60,
+     "pitch_hold_nm": 0.0032614574324363035,
+     "pitch_shaft_force_n": 2.2008988936421607,
+     "pitch_shaft_bending_nm": 0.0924596952609014,
+     "yaw_shaft_force_n": 2.6200123555843655,
+     "yaw_shaft_bending_nm": 0.01572667895750902,
+     "total_com": [
+      -0.803778667958348,
+      -2.3842444257947664,
+      45.36935529692367
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": 75,
+     "pitch_hold_nm": 0.003236418844848527,
+     "pitch_shaft_force_n": 2.200898893642171,
+     "pitch_shaft_bending_nm": 0.09245969526090188,
+     "yaw_shaft_force_n": 2.6200123555843766,
+     "yaw_shaft_bending_nm": 0.01572150544280782,
+     "total_com": [
+      -0.7976871490739197,
+      -2.3842444257947664,
+      45.57747649075264
+     ],
+     "total_mass_g": 419.14429221569554
+    },
+    {
+     "pitch_deg": 90,
+     "pitch_hold_nm": 0.0029908236614192914,
+     "pitch_shaft_force_n": 2.2008988936421683,
+     "pitch_shaft_bending_nm": 0.09245969526090181,
+     "yaw_shaft_force_n": 2.6200123555843735,
+     "yaw_shaft_bending_nm": 0.015672790199024882,
+     "total_com": [
+      -0.7379374650097,
+      -2.3842444257947664,
+      45.77692952576923
+     ],
+     "total_mass_g": 419.14429221569554
+    }
+   ],
+   "tip": {
+    "pitch_deg": 90,
+    "yaw_deg": -80,
+    "edge_margin_mm": 61.17730930704249,
+    "com_height_mm": 93.77692952576923,
+    "tip_angle_deg": 33.11924665661713,
+    "restoring_nm": 0.2514632961878388
+   },
+   "move": {
+    "yaw_peak_nm": 0.016401610659431742,
+    "yaw_peak_w": 0.043056236438501885,
+    "pitch_peak_nm": 0.047029200284311436,
+    "pitch_peak_w": 0.24813474158380036,
+    "pitch_shaft_peak_nm": 0.09711210508087965,
+    "pitch_shaft_peak_n": 2.227907128519311,
+    "yaw_shaft_peak_nm": 0.04888677781105261,
+    "yaw_shaft_peak_n": 2.647038744622588,
+    "overturning_at_floor_nm": 0.049159513984663894,
+    "constraint_error": 8.302691867356771e-11
+   }
+  },
+  "range": {
+   "Pitch 0 -> 90": {
+    "joint": "Pitch",
+    "from": 0,
+    "to": 90,
+    "unit": "deg",
+    "stopped_at": null,
+    "min_gap_mm": 4.200000000000003,
+    "min_gap_pair": [
+     "phone_cradle",
+     "yaw_platform"
+    ],
+    "gap_tolerance_mm": 0.1723356028219358
+   },
+   "Pitch 0 -> -90": {
+    "joint": "Pitch",
+    "from": 0,
+    "to": -90,
+    "unit": "deg",
+    "stopped_at": null,
+    "min_gap_mm": 4.200000000000003,
+    "min_gap_pair": [
+     "phone_cradle",
+     "yaw_platform"
+    ],
+    "gap_tolerance_mm": 0.1723356028219358
+   },
+   "Yaw 0 -> 90": {
+    "joint": "Yaw",
+    "from": 0,
+    "to": 90,
+    "unit": "deg",
+    "stopped_at": null,
+    "min_gap_mm": 2.6236148690736307,
+    "min_gap_pair": [
+     "rdm090",
+     "yaw_platform"
+    ],
+    "gap_tolerance_mm": 0.1723356028219358
+   },
+   "Yaw 0 -> -90": {
+    "joint": "Yaw",
+    "from": 0,
+    "to": -90,
+    "unit": "deg",
+    "stopped_at": null,
+    "min_gap_mm": 2.6236148690736307,
+    "min_gap_pair": [
+     "rdm090",
+     "yaw_platform"
+    ],
+    "gap_tolerance_mm": 0.1723356028219358
+   }
+  }
+ },
+ "iphone16pro": {
+  "fits": {
+   "interference": [
+    {
+     "a": "phone_cradle",
+     "b": "phone",
+     "volume_mm3": 878.7189087518632,
+     "z_range": [
+      122.92999999999999,
+      133.20000000002491
+     ]
+    }
+   ],
+   "interference_unchecked": [],
+   "insert": {
+    "phone into cradle (from above)": {
+     "joint": "Phone seat",
+     "from": 170,
+     "to": 0,
+     "unit": "mm",
+     "stopped_at": 10.274857954545464,
+     "min_gap_mm": 0.47499999999999964,
+     "min_gap_pair": [
+      "phone",
+      "phone_cradle"
+     ],
+     "gap_tolerance_mm": 0.16665735957346742,
+     "contact": {
+      "a": "phone:1",
+      "b": "phone_cradle:1",
+      "at": [
+       -6.17,
+       -4.59,
+       133.2
+      ]
+     }
+    }
+   }
+  },
+  "physics": {
+   "parts_g": {
+    "servo_base_left": 48.48,
+    "servo_base_right": 48.5,
+    "yaw_platform": 28.46,
+    "phone_cradle": 26.98,
+    "rdm090": 55.0,
+    "rdm_horn": 1.28,
+    "dm08yy": 13.0,
+    "dm_horn": 0.45,
+    "phone": 199.0
+   },
+   "groups": {
+    "fixed": {
+     "mass_g": 151.9773844965081,
+     "com": [
+      -0.028445934315178903,
+      3.7470580988371944,
+      -24.914739429474743
+     ]
+    },
+    "yaw": {
+     "mass_g": 42.73767922197747,
+     "com": [
+      -8.025089707092483e-11,
+      -37.8105185032212,
+      40.72180263981487
+     ]
+    },
+    "pitch": {
+     "mass_g": 226.4284828957866,
+     "com": [
+      -0.6709810628763784,
+      0.8902280866381376,
+      90.58355037526252
+     ]
+    }
+   },
+   "pitch_com_offset_mm": {
+    "x": -0.6709810628763784,
+    "z": -3.4164496247374814,
+    "y_from_flange": 42.690228086638136
+   },
+   "static": [
+    {
+     "pitch_deg": -90,
+     "pitch_hold_nm": -0.007586243070119036,
+     "pitch_shaft_force_n": 2.220504881789963,
+     "pitch_shaft_bending_nm": 0.09479385987110694,
+     "yaw_shaft_force_n": 2.639618343732167,
+     "yaw_shaft_bending_nm": 0.015809234928408966,
+     "total_com": [
+      1.8265942168729066,
+      -2.0061870430956086,
+      45.320002469903024
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": -75,
+     "pitch_hold_nm": -0.006942129281705066,
+     "pitch_shaft_force_n": 2.2205048817899686,
+     "pitch_shaft_bending_nm": 0.09479385987110725,
+     "yaw_shaft_force_n": 2.6396183437321743,
+     "yaw_shaft_bending_nm": 0.015510447577895665,
+     "total_com": [
+      1.6706347397946648,
+      -2.0061870430956086,
+      44.856880654704426
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": -60,
+     "pitch_hold_nm": -0.0058249208551539354,
+     "pitch_shaft_force_n": 2.220504881789975,
+     "pitch_shaft_bending_nm": 0.09479385987110753,
+     "yaw_shaft_force_n": 2.63961834373218,
+     "yaw_shaft_bending_nm": 0.015043620843121991,
+     "total_com": [
+      1.4001247070544058,
+      -2.0061870430956086,
+      44.449904615618316
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": -45,
+     "pitch_hold_nm": -0.004310753698460989,
+     "pitch_shaft_force_n": 2.2205048817899593,
+     "pitch_shaft_bending_nm": 0.09479385987110679,
+     "yaw_shaft_force_n": 2.639618343732163,
+     "yaw_shaft_bending_nm": 0.014524579944070753,
+     "total_com": [
+      1.0334989303444286,
+      -2.0061870430956086,
+      44.126809097148715
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": -30,
+     "pitch_hold_nm": -0.0025028158010751214,
+     "pitch_shaft_force_n": 2.2205048817899593,
+     "pitch_shaft_bending_nm": 0.09479385987110686,
+     "yaw_shaft_force_n": 2.6396183437321636,
+     "yaw_shaft_bending_nm": 0.014094144601114767,
+     "total_com": [
+      0.5957423504697522,
+      -2.0061870430956086,
+      43.909612524938716
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": -15,
+     "pitch_hold_nm": -0.0005243151429447203,
+     "pitch_shaft_force_n": 2.2205048817899646,
+     "pitch_shaft_bending_nm": 0.09479385987110696,
+     "yaw_shaft_force_n": 2.6396183437321694,
+     "yaw_shaft_bending_nm": 0.01388004796361592,
+     "total_com": [
+      0.11668735492190059,
+      -2.0061870430956086,
+      43.81311648645012
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": 0,
+     "pitch_hold_nm": 0.0014899167257056089,
+     "pitch_shaft_force_n": 2.2205048817899558,
+     "pitch_shaft_bending_nm": 0.0947938598711065,
+     "yaw_shaft_force_n": 2.6396183437321605,
+     "yaw_shaft_bending_nm": 0.01394993465765577,
+     "total_com": [
+      -0.3710192500283598,
+      -2.0061870430956086,
+      43.843897027238675
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": 15,
+     "pitch_hold_nm": 0.0034026132317029334,
+     "pitch_shaft_force_n": 2.2205048817899637,
+     "pitch_shaft_bending_nm": 0.09479385987110694,
+     "yaw_shaft_force_n": 2.639618343732169,
+     "yaw_shaft_bending_nm": 0.014281407560460813,
+     "total_com": [
+      -0.8341410652269406,
+      -2.0061870430956086,
+      43.99985650431693
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": 30,
+     "pitch_hold_nm": 0.005083427269043961,
+     "pitch_shaft_force_n": 2.2205048817899673,
+     "pitch_shaft_bending_nm": 0.09479385987110724,
+     "yaw_shaft_force_n": 2.639618343732172,
+     "yaw_shaft_bending_nm": 0.014772340975728777,
+     "total_com": [
+      -1.2411171043130431,
+      -2.0061870430956086,
+      44.27036653705717
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": 45,
+     "pitch_hold_nm": 0.006417814138760339,
+     "pitch_shaft_force_n": 2.220504881789964,
+     "pitch_shaft_bending_nm": 0.09479385987110715,
+     "yaw_shaft_force_n": 2.639618343732169,
+     "yaw_shaft_bending_nm": 0.015282969718719305,
+     "total_com": [
+      -1.5642126227826567,
+      -2.0061870430956086,
+      44.636992313767166
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": 60,
+     "pitch_hold_nm": 0.007314837580859547,
+     "pitch_shaft_force_n": 2.220504881789968,
+     "pitch_shaft_bending_nm": 0.09479385987110726,
+     "yaw_shaft_force_n": 2.6396183437321734,
+     "yaw_shaft_bending_nm": 0.015680805908436492,
+     "total_com": [
+      -1.7814091949926498,
+      -2.0061870430956086,
+      45.07474889364184
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": 75,
+     "pitch_hold_nm": 0.007713366930163869,
+     "pitch_shaft_force_n": 2.2205048817899646,
+     "pitch_shaft_bending_nm": 0.09479385987110703,
+     "yaw_shaft_force_n": 2.63961834373217,
+     "yaw_shaft_bending_nm": 0.01587062867384482,
+     "total_com": [
+      -1.8779052334812587,
+      -2.0061870430956086,
+      45.553803889189695
+     ],
+     "total_mass_g": 421.14354661427217
+    },
+    {
+     "pitch_deg": 90,
+     "pitch_hold_nm": 0.007586243070119055,
+     "pitch_shaft_force_n": 2.220504881789966,
+     "pitch_shaft_bending_nm": 0.09479385987110714,
+     "yaw_shaft_force_n": 2.6396183437321707,
+     "yaw_shaft_bending_nm": 0.015809234928440292,
+     "total_com": [
+      -1.847124692692685,
+      -2.0061870430956086,
+      46.04151049413995
+     ],
+     "total_mass_g": 421.14354661427217
+    }
+   ],
+   "tip": {
+    "pitch_deg": 90,
+    "yaw_deg": -60,
+    "edge_margin_mm": 61.16286109308238,
+    "com_height_mm": 94.04151049413994,
+    "tip_angle_deg": 33.039232064074795,
+    "restoring_nm": 0.2526030665590126
+   },
+   "move": {
+    "yaw_peak_nm": 0.016311993230120978,
+    "yaw_peak_w": 0.04269976529058363,
+    "pitch_peak_nm": 0.04516536632459096,
+    "pitch_peak_w": 0.2425552031009863,
+    "pitch_shaft_peak_nm": 0.09922383277613687,
+    "pitch_shaft_peak_n": 2.279227369261982,
+    "yaw_shaft_peak_nm": 0.04264218094588795,
+    "yaw_shaft_peak_n": 2.698249300051626,
+    "overturning_at_floor_nm": 0.04506409136256144,
+    "constraint_error": 9.415401791557088e-11
+   }
+  }
+ },
+ "iphone16pro_as_printed": {
+  "lift_mm": 10.28,
+  "fits": {
+   "interference": [],
+   "interference_unchecked": [],
+   "insert": {
+    "phone into cradle (from above)": {
+     "joint": "Phone seat",
+     "from": 170,
+     "to": 0,
+     "unit": "mm",
+     "stopped_at": null,
+     "min_gap_mm": 0.010000000000047748,
+     "min_gap_pair": [
+      "phone",
+      "phone_cradle"
+     ],
+     "gap_tolerance_mm": 0.16665735957346742
+    }
+   }
+  },
+  "range": {
+   "Pitch 0 -> 90": {
+    "joint": "Pitch",
+    "from": 0,
+    "to": 90,
+    "unit": "deg",
+    "stopped_at": null,
+    "min_gap_mm": 4.200000000000003,
+    "min_gap_pair": [
+     "phone_cradle",
+     "yaw_platform"
+    ],
+    "gap_tolerance_mm": 0.16665735957346742
+   },
+   "Pitch 0 -> -90": {
+    "joint": "Pitch",
+    "from": 0,
+    "to": -90,
+    "unit": "deg",
+    "stopped_at": null,
+    "min_gap_mm": 4.200000000000003,
+    "min_gap_pair": [
+     "phone_cradle",
+     "yaw_platform"
+    ],
+    "gap_tolerance_mm": 0.16665735957346742
+   },
+   "Yaw 0 -> 90": {
+    "joint": "Yaw",
+    "from": 0,
+    "to": 90,
+    "unit": "deg",
+    "stopped_at": null,
+    "min_gap_mm": 2.6236148690736307,
+    "min_gap_pair": [
+     "rdm090",
+     "yaw_platform"
+    ],
+    "gap_tolerance_mm": 0.16665735957346742
+   },
+   "Yaw 0 -> -90": {
+    "joint": "Yaw",
+    "from": 0,
+    "to": -90,
+    "unit": "deg",
+    "stopped_at": null,
+    "min_gap_mm": 2.6236148690736307,
+    "min_gap_pair": [
+     "rdm090",
+     "yaw_platform"
+    ],
+    "gap_tolerance_mm": 0.16665735957346742
+   }
+  },
+  "physics": {
+   "parts_g": {
+    "servo_base_left": 48.48,
+    "servo_base_right": 48.5,
+    "yaw_platform": 28.46,
+    "phone_cradle": 26.98,
+    "rdm090": 55.0,
+    "rdm_horn": 1.28,
+    "dm08yy": 13.0,
+    "dm_horn": 0.45,
+    "phone": 199.0
+   },
+   "groups": {
+    "fixed": {
+     "mass_g": 151.9773844965081,
+     "com": [
+      -0.028445934315178903,
+      3.7470580988371944,
+      -24.914739429474743
+     ]
+    },
+    "yaw": {
+     "mass_g": 42.73767922197747,
+     "com": [
+      -8.025089707092483e-11,
+      -37.8105185032212,
+      40.72180263981487
+     ]
+    },
+    "pitch": {
+     "mass_g": 226.42848289578666,
+     "com": [
+      -0.670981062876378,
+      0.8902280866381374,
+      99.61826789596758
+     ]
+    }
+   },
+   "pitch_com_offset_mm": {
+    "x": -0.670981062876378,
+    "z": 5.618267895967577,
+    "y_from_flange": 42.690228086638136
+   },
+   "static": [
+    {
+     "pitch_deg": -90,
+     "pitch_hold_nm": 0.012475391290199858,
+     "pitch_shaft_force_n": 2.2205048817899677,
+     "pitch_shaft_bending_nm": 0.09479385987110721,
+     "yaw_shaft_force_n": 2.639618343732172,
+     "yaw_shaft_bending_nm": 0.018655192653725578,
+     "total_com": [
+      -3.030935710990172,
+      -2.0061870430956086,
+      45.32000246990302
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": -75,
+     "pitch_hold_nm": 0.012435921464495134,
+     "pitch_shaft_force_n": 2.2205048817899637,
+     "pitch_shaft_bending_nm": 0.09479385987110706,
+     "yaw_shaft_force_n": 2.639618343732169,
+     "yaw_shaft_bending_nm": 0.018628820890628745,
+     "total_com": [
+      -3.0213788695003565,
+      -2.0061870430956086,
+      46.114101912190876
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": -60,
+     "pitch_hold_nm": 0.011548964142317018,
+     "pitch_shaft_force_n": 2.22050488178997,
+     "pitch_shaft_bending_nm": 0.09479385987110722,
+     "yaw_shaft_force_n": 2.6396183437321743,
+     "yaw_shaft_bending_nm": 0.018048805995535874,
+     "total_com": [
+      -2.806619610118209,
+      -2.0061870430956086,
+      46.878669579549886
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": -45,
+     "pitch_hold_nm": 0.009874963999405581,
+     "pitch_shaft_force_n": 2.2205048817899633,
+     "pitch_shaft_bending_nm": 0.09479385987110694,
+     "yaw_shaft_force_n": 2.639618343732168,
+     "yaw_shaft_bending_nm": 0.017026324885113474,
+     "total_com": [
+      -2.4012934214641577,
+      -2.0061870430956086,
+      47.5616014489573
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": -30,
+     "pitch_hold_nm": 0.007528001379084337,
+     "pitch_shaft_force_n": 2.2205048817899664,
+     "pitch_shaft_bending_nm": 0.09479385987110714,
+     "yaw_shaft_force_n": 2.6396183437321707,
+     "yaw_shaft_bending_nm": 0.015781369708209654,
+     "total_com": [
+      -1.8330226134617837,
+      -2.0061870430956086,
+      48.11635684211134
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": -15,
+     "pitch_hold_nm": 0.00466801790538892,
+     "pitch_shaft_force_n": 2.2205048817899624,
+     "pitch_shaft_bending_nm": 0.09479385987110686,
+     "yaw_shaft_force_n": 2.639618343732168,
+     "yaw_shaft_bending_nm": 0.01463458971985735,
+     "total_com": [
+      -1.1405339025645373,
+      -2.0061870430956086,
+      48.50513009574515
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": 0,
+     "pitch_hold_nm": 0.001489916725705622,
+     "pitch_shaft_force_n": 2.220504881789973,
+     "pitch_shaft_bending_nm": 0.09479385987110761,
+     "yaw_shaft_force_n": 2.6396183437321783,
+     "yaw_shaft_bending_nm": 0.013949934657654442,
+     "total_com": [
+      -0.37101925002835967,
+      -2.0061870430956086,
+      48.70142695510177
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": 15,
+     "pitch_hold_nm": -0.0017897198166307187,
+     "pitch_shaft_force_n": 2.220504881789964,
+     "pitch_shaft_bending_nm": 0.094793859871107,
+     "yaw_shaft_force_n": 2.63961834373217,
+     "yaw_shaft_bending_nm": 0.013985132181181975,
+     "total_com": [
+      0.42308019225949717,
+      -2.0061870430956086,
+      48.69187011361197
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": 30,
+     "pitch_hold_nm": -0.004947389911115524,
+     "pitch_shaft_force_n": 2.2205048817899593,
+     "pitch_shaft_bending_nm": 0.09479385987110682,
+     "yaw_shaft_force_n": 2.639618343732164,
+     "yaw_shaft_bending_nm": 0.014726082032756556,
+     "total_com": [
+      1.1876478596184994,
+      -2.0061870430956086,
+      48.47711085422979
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": 45,
+     "pitch_hold_nm": -0.007767903559106203,
+     "pitch_shaft_force_n": 2.2205048817899606,
+     "pitch_shaft_bending_nm": 0.09479385987110689,
+     "yaw_shaft_force_n": 2.639618343732164,
+     "yaw_shaft_bending_nm": 0.015897205754667725,
+     "total_com": [
+      1.87057972902593,
+      -2.0061870430956086,
+      48.07178466557577
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": 60,
+     "pitch_hold_nm": -0.010059047416611466,
+     "pitch_shaft_force_n": 2.2205048817899695,
+     "pitch_shaft_bending_nm": 0.09479385987110724,
+     "yaw_shaft_force_n": 2.6396183437321743,
+     "yaw_shaft_bending_nm": 0.01713374623461434,
+     "total_com": [
+      2.4253351221799653,
+      -2.0061870430956086,
+      47.50351385757339
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": 75,
+     "pitch_hold_nm": -0.011664683816036218,
+     "pitch_shaft_force_n": 2.220504881789953,
+     "pitch_shaft_bending_nm": 0.0947938598711065,
+     "yaw_shaft_force_n": 2.639618343732157,
+     "yaw_shaft_bending_nm": 0.0181230702043143,
+     "total_com": [
+      2.8141083758137624,
+      -2.0061870430956086,
+      46.81102514667616
+     ],
+     "total_mass_g": 421.1435466142722
+    },
+    {
+     "pitch_deg": 90,
+     "pitch_hold_nm": -0.012475391290199842,
+     "pitch_shaft_force_n": 2.2205048817899637,
+     "pitch_shaft_bending_nm": 0.09479385987110699,
+     "yaw_shaft_force_n": 2.6396183437321685,
+     "yaw_shaft_bending_nm": 0.018655192653681124,
+     "total_com": [
+      3.0104052351703934,
+      -2.0061870430956086,
+      46.04151049413996
+     ],
+     "total_mass_g": 421.1435466142722
+    }
+   ],
+   "tip": {
+    "pitch_deg": -30,
+    "yaw_deg": -60,
+    "edge_margin_mm": 61.16991213269783,
+    "com_height_mm": 96.11635684211134,
+    "tip_angle_deg": 32.47329577267683,
+    "restoring_nm": 0.25263218740453003
+   },
+   "move": {
+    "yaw_peak_nm": 0.017150288514229013,
+    "yaw_peak_w": 0.04474907716445263,
+    "pitch_peak_nm": 0.05613564178410246,
+    "pitch_peak_w": 0.2938214936195301,
+    "pitch_shaft_peak_nm": 0.09941024669132595,
+    "pitch_shaft_peak_n": 2.307564477496802,
+    "yaw_shaft_peak_nm": 0.06935066389473549,
+    "yaw_shaft_peak_n": 2.7255279415098093,
+    "overturning_at_floor_nm": 0.07394245879387767,
+    "constraint_error": 7.692335657338845e-11
+   }
+  }
+ }
+}

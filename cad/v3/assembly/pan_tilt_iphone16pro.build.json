@@ -1,0 +1,1141 @@
+{
+ "commands": [
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "/Users/ozten/Projects/YawPitchCameraHolder/cad/v2/parts/servo_base.step",
+    "name": "servo_base",
+    "link": false,
+    "matrix": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     -16.0
+    ]
+   }
+  },
+  {
+   "command": "component.unlock",
+   "params": {
+    "component": "servo_base"
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "/Users/ozten/Projects/YawPitchCameraHolder/cad/v3/parts/yaw_platform.step",
+    "name": "yaw_platform",
+    "link": false
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "/Users/ozten/Projects/YawPitchCameraHolder/cad/v3/parts/phone_cradle_iphone16pro.step",
+    "name": "phone_cradle",
+    "link": false,
+    "matrix": [
+     1,
+     0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -41.8,
+     0,
+     0,
+     1,
+     94.0
+    ]
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "Printed PETG (cradle)",
+    "density_g_cm3": 0.73049,
+    "color": "#d98a4e"
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "Printed PETG (platform)",
+    "density_g_cm3": 0.68766,
+    "color": "#7f9fc9"
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "Printed PETG (base)",
+    "density_g_cm3": 0.66129,
+    "color": "#6fb98a"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "servo_base_left",
+     "servo_base_right"
+    ],
+    "material": "Printed PETG (base)"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "yaw_platform"
+    ],
+    "material": "Printed PETG (platform)"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "phone_cradle"
+    ],
+    "material": "Printed PETG (cradle)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 20,
+    "width": 40,
+    "height": 37.5,
+    "center": [
+     0,
+     10,
+     -22.75
+    ],
+    "operation": "new",
+    "name": "rdm090_f1",
+    "body_name": "rdm090"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 5,
+    "base": [
+     0,
+     0,
+     -5
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "join",
+    "targets": [
+     "rdm090"
+    ],
+    "name": "rdm090_f2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 20,
+    "width": 8.5,
+    "height": 3,
+    "center": [
+     0,
+     -13.25,
+     -14.5
+    ],
+    "operation": "join",
+    "name": "rdm090_f3",
+    "targets": [
+     "rdm090"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 20,
+    "width": 8.5,
+    "height": 3,
+    "center": [
+     0,
+     33.25,
+     -14.5
+    ],
+    "operation": "join",
+    "name": "rdm090_f4",
+    "targets": [
+     "rdm090"
+    ]
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "RDM090 (55 g)",
+    "density_g_cm3": 1.77344,
+    "color": "#555555"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "rdm090"
+    ],
+    "material": "RDM090 (55 g)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 9.5,
+    "height": 2.4,
+    "center": [
+     0,
+     0,
+     1.25
+    ],
+    "operation": "new",
+    "name": "rdm_horn_f5",
+    "body_name": "rdm_horn"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 11.78,
+    "width": 20.5,
+    "height": 24,
+    "center": [
+     0,
+     -58.25,
+     88
+    ],
+    "operation": "new",
+    "name": "dm08yy_f6",
+    "body_name": "dm08yy"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 5,
+    "width": 1.8,
+    "height": 4.2,
+    "center": [
+     0,
+     -52.9,
+     102.1
+    ],
+    "operation": "join",
+    "name": "dm08yy_f7",
+    "targets": [
+     "dm08yy"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 5,
+    "width": 1.8,
+    "height": 4.2,
+    "center": [
+     0,
+     -52.9,
+     73.9
+    ],
+    "operation": "join",
+    "name": "dm08yy_f8",
+    "targets": [
+     "dm08yy"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5,
+    "height": 5.5,
+    "base": [
+     0,
+     -49,
+     94
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "dm08yy"
+    ],
+    "name": "dm08yy_f9"
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "DM08YY (13 g)",
+    "density_g_cm3": 2.18131,
+    "color": "#444444"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "dm08yy"
+    ],
+    "material": "DM08YY (13 g)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 1.8,
+    "height": 30,
+    "center": [
+     0,
+     -40.9,
+     94
+    ],
+    "operation": "new",
+    "name": "dm_horn_f10",
+    "body_name": "dm_horn"
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "Horn plastic",
+    "density_g_cm3": 1.4,
+    "color": "#dddddd"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "rdm_horn",
+     "dm_horn"
+    ],
+    "material": "Horn plastic"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.5,
+    "height": 16,
+    "base": [
+     0,
+     43.3,
+     94
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "pivot_screw",
+    "name": "pivot_screw_shank"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "height": 3,
+    "base": [
+     0,
+     59.3,
+     94
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "pivot_screw"
+    ],
+    "name": "pivot_screw_f11"
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "Steel screw",
+    "density_g_cm3": 7.85,
+    "color": "#b0b0b0"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "pivot_screw"
+    ],
+    "material": "Steel screw"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.0,
+    "height": 4.2,
+    "base": [
+     0,
+     50.949999999999996,
+     94
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "pivot_spacer",
+    "name": "Spacer sleeve"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.4,
+    "height": 6.2,
+    "base": [
+     0,
+     49.949999999999996,
+     94
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "pivot_spacer"
+    ],
+    "name": "Spacer bore"
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "Printed PETG (solid)",
+    "density_g_cm3": 1.27,
+    "color": "#d98a4e"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "pivot_spacer"
+    ],
+    "material": "Printed PETG (solid)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8.25,
+    "width": 71.45,
+    "height": 149.61,
+    "center": [
+     0.0,
+     0.375,
+     94.0
+    ],
+    "operation": "new",
+    "name": "phone_f12",
+    "body_name": "phone"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 3.05,
+    "width": 40.52,
+    "height": 41.84,
+    "center": [
+     -4.65,
+     14.8,
+     146.845
+    ],
+    "operation": "join",
+    "name": "phone_f13",
+    "targets": [
+     "phone"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 16.2,
+    "height": 5.28,
+    "base": [
+     -8.405000000000001,
+     21.93,
+     154.63500000000002
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "phone"
+    ],
+    "name": "phone_f14"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 16.2,
+    "height": 5.28,
+    "base": [
+     -8.405000000000001,
+     21.93,
+     135.395
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "phone"
+    ],
+    "name": "phone_f15"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 16.2,
+    "height": 5.28,
+    "base": [
+     -8.405000000000001,
+     3.940000000000005,
+     145.01500000000001
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "phone"
+    ],
+    "name": "phone_f16"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.66,
+    "width": 0.95,
+    "height": 6.9,
+    "center": [
+     0.0,
+     -35.325,
+     134.72500000000002
+    ],
+    "operation": "join",
+    "name": "phone_f17",
+    "targets": [
+     "phone"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.66,
+    "width": 0.95,
+    "height": 11.2,
+    "center": [
+     0.0,
+     -35.325,
+     120.57500000000002
+    ],
+    "operation": "join",
+    "name": "phone_f18",
+    "targets": [
+     "phone"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.66,
+    "width": 0.95,
+    "height": 11.2,
+    "center": [
+     0.0,
+     -35.325,
+     106.375
+    ],
+    "operation": "join",
+    "name": "phone_f19",
+    "targets": [
+     "phone"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.66,
+    "width": 0.95,
+    "height": 17.7,
+    "center": [
+     0.0,
+     36.075,
+     113.47500000000001
+    ],
+    "operation": "join",
+    "name": "phone_f20",
+    "targets": [
+     "phone"
+    ]
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "iphone16pro (199 g)",
+    "density_g_cm3": 2.13748,
+    "color": "#3a9a5c"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "phone"
+    ],
+    "material": "iphone16pro (199 g)"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "rdm090",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "rdm090"
+    ],
+    "component": "rdm090"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "rdm_horn",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "rdm_horn"
+    ],
+    "component": "rdm_horn"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "dm08yy",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "dm08yy"
+    ],
+    "component": "dm08yy"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "dm_horn",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "dm_horn"
+    ],
+    "component": "dm_horn"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "pivot_screw",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "pivot_screw"
+    ],
+    "component": "pivot_screw"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "pivot_spacer",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "pivot_spacer"
+    ],
+    "component": "pivot_spacer"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "phone",
+    "parent": "root",
+    "activate": false
+   }
+  },
+  {
+   "command": "component.move_bodies",
+   "params": {
+    "bodies": [
+     "phone"
+    ],
+    "component": "phone"
+   }
+  },
+  {
+   "command": "occurrence.ground",
+   "params": {
+    "occurrence": "servo_base_left:1",
+    "grounded": true
+   }
+  },
+  {
+   "command": "joint.create",
+   "params": {
+    "type": "rigid",
+    "name": "Base seam",
+    "flip": true,
+    "quiet": true,
+    "a": {
+     "occurrence": "servo_base_left",
+     "point": [
+      0,
+      0,
+      -16.0
+     ],
+     "z": [
+      1,
+      0,
+      0
+     ]
+    },
+    "b": {
+     "occurrence": "servo_base_right",
+     "point": [
+      0,
+      0,
+      -16.0
+     ],
+     "z": [
+      1,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.create",
+   "params": {
+    "type": "rigid",
+    "name": "Yaw servo seat",
+    "flip": true,
+    "quiet": true,
+    "a": {
+     "occurrence": "servo_base_left",
+     "point": [
+      0,
+      10,
+      -16.0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    },
+    "b": {
+     "occurrence": "rdm090",
+     "point": [
+      0,
+      10,
+      -16.0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.create",
+   "params": {
+    "type": "revolute",
+    "name": "Yaw",
+    "flip": true,
+    "quiet": true,
+    "a": {
+     "occurrence": "rdm090",
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    },
+    "b": {
+     "occurrence": "yaw_platform",
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    },
+    "limits": [
+     [
+      -90,
+      90
+     ]
+    ]
+   }
+  },
+  {
+   "command": "joint.create",
+   "params": {
+    "type": "rigid",
+    "name": "Yaw horn",
+    "flip": true,
+    "quiet": true,
+    "a": {
+     "occurrence": "yaw_platform",
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    },
+    "b": {
+     "occurrence": "rdm_horn",
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.create",
+   "params": {
+    "type": "rigid",
+    "name": "Pitch servo seat",
+    "flip": true,
+    "quiet": true,
+    "a": {
+     "occurrence": "yaw_platform",
+     "point": [
+      0,
+      -52,
+      94
+     ],
+     "z": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "b": {
+     "occurrence": "dm08yy",
+     "point": [
+      0,
+      -52,
+      94
+     ],
+     "z": [
+      0,
+      -1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.create",
+   "params": {
+    "type": "revolute",
+    "name": "Pitch",
+    "flip": true,
+    "quiet": true,
+    "a": {
+     "occurrence": "dm08yy",
+     "point": [
+      0.0,
+      -41.8,
+      94.0
+     ],
+     "z": [
+      0,
+      1,
+      0
+     ]
+    },
+    "b": {
+     "occurrence": "phone_cradle",
+     "point": [
+      0.0,
+      -41.8,
+      94.0
+     ],
+     "z": [
+      0,
+      1,
+      0
+     ]
+    },
+    "limits": [
+     [
+      -90,
+      90
+     ]
+    ]
+   }
+  },
+  {
+   "command": "joint.create",
+   "params": {
+    "type": "rigid",
+    "name": "Pitch horn",
+    "flip": true,
+    "quiet": true,
+    "a": {
+     "occurrence": "phone_cradle",
+     "point": [
+      0.0,
+      -41.8,
+      94.0
+     ],
+     "z": [
+      0,
+      1,
+      0
+     ]
+    },
+    "b": {
+     "occurrence": "dm_horn",
+     "point": [
+      0.0,
+      -41.8,
+      94.0
+     ],
+     "z": [
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.create",
+   "params": {
+    "type": "rigid",
+    "name": "Pivot screw seat",
+    "flip": true,
+    "quiet": true,
+    "a": {
+     "occurrence": "phone_cradle",
+     "point": [
+      0,
+      50.8,
+      94
+     ],
+     "z": [
+      0,
+      1,
+      0
+     ]
+    },
+    "b": {
+     "occurrence": "pivot_screw",
+     "point": [
+      0,
+      50.8,
+      94
+     ],
+     "z": [
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.create",
+   "params": {
+    "type": "rigid",
+    "name": "Pivot spacer seat",
+    "flip": true,
+    "quiet": true,
+    "a": {
+     "occurrence": "phone_cradle",
+     "point": [
+      0,
+      50.8,
+      94
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    },
+    "b": {
+     "occurrence": "pivot_spacer",
+     "point": [
+      0,
+      50.8,
+      94
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "joint.create",
+   "params": {
+    "type": "rigid",
+    "name": "Phone seat",
+    "flip": true,
+    "quiet": true,
+    "a": {
+     "occurrence": "phone_cradle",
+     "point": [
+      0.0,
+      0.5249999999999986,
+      19.194999999999993
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    },
+    "b": {
+     "occurrence": "phone",
+     "point": [
+      0.0,
+      0.5249999999999986,
+      19.194999999999993
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

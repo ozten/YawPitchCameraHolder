@@ -1,0 +1,238 @@
+{
+ "A  centred, 2 mm below the tab, bent tight (4.0 mm reach)": {
+  "halves close around servo + lead": {
+   "joint": "Base seam",
+   "from": 40,
+   "to": 0,
+   "unit": "mm",
+   "stopped_at": null,
+   "min_gap_mm": 0.09999999999999964,
+   "min_gap_pair": [
+    "rdm090",
+    "servo_base_right"
+   ],
+   "gap_tolerance_mm": 0.1651954916466937
+  },
+  "servo + lead drop into the closed base": {
+   "joint": "Yaw servo seat",
+   "from": 45,
+   "to": 0.1,
+   "unit": "mm",
+   "stopped_at": null,
+   "min_gap_mm": 0.09999999999999787,
+   "min_gap_pair": [
+    "rdm090",
+    "servo_base_left"
+   ],
+   "gap_tolerance_mm": 0.1651954916466937
+  },
+  "overlap when seated": []
+ },
+ "B  as A, natural bend (5.5 mm reach)": {
+  "halves close around servo + lead": {
+   "joint": "Base seam",
+   "from": 40,
+   "to": 0,
+   "unit": "mm",
+   "stopped_at": 1.9296875,
+   "min_gap_mm": 0.07499999999998996,
+   "min_gap_pair": [
+    "rdm_lead",
+    "servo_base_right"
+   ],
+   "gap_tolerance_mm": 0.1651954916466937,
+   "contact": {
+    "a": "rdm_lead:1",
+    "b": "servo_base_right:1",
+    "at": [
+     2.0,
+     34.2,
+     -17.2
+    ]
+   }
+  },
+  "servo + lead drop into the closed base": {
+   "joint": "Yaw servo seat",
+   "from": 45,
+   "to": 0.1,
+   "unit": "mm",
+   "stopped_at": 30.002152777777777,
+   "min_gap_mm": 0.03333333333333144,
+   "min_gap_pair": [
+    "rdm_lead",
+    "servo_base_left"
+   ],
+   "gap_tolerance_mm": 0.1651954916466937,
+   "contact": {
+    "a": "rdm_lead:1",
+    "b": "servo_base_left:1",
+    "at": [
+     -2.0,
+     35.5,
+     -16.0
+    ]
+   }
+  },
+  "overlap when seated": [
+   {
+    "a": "rdm_lead",
+    "b": "servo_base_left",
+    "volume_mm3": 6.8
+   },
+   {
+    "a": "rdm_lead",
+    "b": "servo_base_right",
+    "volume_mm3": 6.8
+   }
+  ]
+ },
+ "C  as A, with a 6 x 3 x 2 mm strain-relief boss": {
+  "halves close around servo + lead": {
+   "joint": "Base seam",
+   "from": 40,
+   "to": 0,
+   "unit": "mm",
+   "stopped_at": 1.9296875,
+   "min_gap_mm": 0.07499999999998996,
+   "min_gap_pair": [
+    "rdm_lead",
+    "servo_base_right"
+   ],
+   "gap_tolerance_mm": 0.1651954916466937,
+   "contact": {
+    "a": "rdm_lead:1",
+    "b": "servo_base_right:1",
+    "at": [
+     2.0,
+     36.0,
+     -17.2
+    ]
+   }
+  },
+  "servo + lead drop into the closed base": {
+   "joint": "Yaw servo seat",
+   "from": 45,
+   "to": 0.1,
+   "unit": "mm",
+   "stopped_at": 30.002152777777777,
+   "min_gap_mm": 0.03333333333333144,
+   "min_gap_pair": [
+    "rdm_lead",
+    "servo_base_left"
+   ],
+   "gap_tolerance_mm": 0.1651954916466937,
+   "contact": {
+    "a": "rdm_lead:1",
+    "b": "servo_base_left:1",
+    "at": [
+     -2.0,
+     36.0,
+     -16.0
+    ]
+   }
+  },
+  "overlap when seated": [
+   {
+    "a": "rdm_lead",
+    "b": "servo_base_left",
+    "volume_mm3": 11.1
+   },
+   {
+    "a": "rdm_lead",
+    "b": "servo_base_right",
+    "volume_mm3": 11.1
+   }
+  ]
+ },
+ "D  as A, exit 5 mm off centre": {
+  "halves close around servo + lead": {
+   "joint": "Base seam",
+   "from": 40,
+   "to": 0,
+   "unit": "mm",
+   "stopped_at": 4.5078125,
+   "min_gap_mm": 0.10000000000000142,
+   "min_gap_pair": [
+    "rdm090",
+    "servo_base_right"
+   ],
+   "gap_tolerance_mm": 0.1651954916466937,
+   "contact": {
+    "a": "rdm_lead:1",
+    "b": "servo_base_right:1",
+    "at": [
+     7.0,
+     30.2,
+     -17.2
+    ]
+   }
+  },
+  "servo + lead drop into the closed base": {
+   "joint": "Yaw servo seat",
+   "from": 45,
+   "to": 0.1,
+   "unit": "mm",
+   "stopped_at": 30.002152777777777,
+   "min_gap_mm": 0.03333333333333144,
+   "min_gap_pair": [
+    "rdm_lead",
+    "servo_base_right"
+   ],
+   "gap_tolerance_mm": 0.1651954916466937,
+   "contact": {
+    "a": "rdm_lead:1",
+    "b": "servo_base_right:1",
+    "at": [
+     3.0,
+     34.0,
+     -16.0
+    ]
+   }
+  },
+  "overlap when seated": [
+   {
+    "a": "rdm_lead",
+    "b": "servo_base_right",
+    "volume_mm3": 60.3
+   }
+  ]
+ },
+ "E  exit low on the case (22 mm below the tab), natural bend": {
+  "halves close around servo + lead": {
+   "joint": "Base seam",
+   "from": 40,
+   "to": 0,
+   "unit": "mm",
+   "stopped_at": null,
+   "min_gap_mm": 0.09999999999999964,
+   "min_gap_pair": [
+    "rdm090",
+    "servo_base_right"
+   ],
+   "gap_tolerance_mm": 0.1651954916466937
+  },
+  "servo + lead drop into the closed base": {
+   "joint": "Yaw servo seat",
+   "from": 45,
+   "to": 0.1,
+   "unit": "mm",
+   "stopped_at": 30.002152777777777,
+   "min_gap_mm": 0.03333333333333144,
+   "min_gap_pair": [
+    "rdm_lead",
+    "servo_base_left"
+   ],
+   "gap_tolerance_mm": 0.1651954916466937,
+   "contact": {
+    "a": "rdm_lead:1",
+    "b": "servo_base_left:1",
+    "at": [
+     -0.07,
+     35.5,
+     -16.01
+    ]
+   }
+  },
+  "overlap when seated": []
+ }
+}

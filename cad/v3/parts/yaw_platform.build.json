@@ -1,0 +1,209 @@
+{
+ "commands": [
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "/Users/ozten/Projects/YawPitchCameraHolder/cad/v2/parts/yaw_platform.step",
+    "name": "yaw_platform",
+    "link": false
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "yaw_platform"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 60,
+    "height": 4,
+    "corner": [
+     -30,
+     20,
+     0
+    ],
+    "operation": "join",
+    "name": "Plate extension",
+    "targets": [
+     "yaw_platform"
+    ]
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      30,
+      80,
+      2
+     ],
+     [
+      -30,
+      80,
+      2
+     ]
+    ],
+    "radius": 6,
+    "body": "yaw_platform",
+    "name": "Plate corners"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 32,
+    "width": 4.0,
+    "height": 101.0,
+    "corner": [
+     -16,
+     55.3,
+     3
+    ],
+    "operation": "join",
+    "name": "Outboard upright",
+    "targets": [
+     "yaw_platform"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": 11.5,
+    "name": "Gusset sketch 0"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      58.8,
+      3.5
+     ],
+     [
+      58.8,
+      70
+     ],
+     [
+      73.3,
+      3.5
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3,
+    "operation": "join",
+    "name": "Outboard gusset 0"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": -14.5,
+    "name": "Gusset sketch 1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      58.8,
+      3.5
+     ],
+     [
+      58.8,
+      70
+     ],
+     [
+      73.3,
+      3.5
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 3,
+    "operation": "join",
+    "name": "Outboard gusset 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.3,
+    "height": 6.0,
+    "base": [
+     0,
+     54.3,
+     94.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "yaw_platform"
+    ],
+    "name": "Pivot bore"
+   }
+  },
+  {
+   "command": "component.activate",
+   "params": {
+    "component": "root"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "yaw_platform",
+    "point": [
+     20.0,
+     -20.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "command": "file.export_step",
+   "params": {
+    "path": "/Users/ozten/Projects/YawPitchCameraHolder/cad/v3/parts/yaw_platform.step",
+    "bodies": [
+     "yaw_platform"
+    ]
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "/Users/ozten/Projects/YawPitchCameraHolder/cad/v3/parts/yaw_platform.3mf",
+    "lay_on_print_faces": true
+   }
+  }
+ ]
+}

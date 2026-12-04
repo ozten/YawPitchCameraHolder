@@ -1,0 +1,502 @@
+{
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14.35,
+    "width": 6.0,
+    "height": 117.00500000000001,
+    "corner": [
+     -7.875,
+     0,
+     -77.805
+    ],
+    "operation": "new",
+    "name": "Inboard flange",
+    "body_name": "phone_cradle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.0,
+    "width": 3.5,
+    "height": 117.00500000000001,
+    "corner": [
+     4.475,
+     5.0,
+     -77.805
+    ],
+    "operation": "join",
+    "name": "Inboard lip",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 3.5,
+    "width": 80.85,
+    "height": 117.00500000000001,
+    "corner": [
+     -7.875,
+     0,
+     -77.805
+    ],
+    "operation": "join",
+    "name": "Back plate",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14.35,
+    "width": 2.5,
+    "height": 72.805,
+    "corner": [
+     -7.875,
+     78.35,
+     -77.805
+    ],
+    "operation": "join",
+    "name": "Outboard wall",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.0,
+    "width": 4.700000000000003,
+    "height": 72.805,
+    "corner": [
+     4.475,
+     76.14999999999999,
+     -77.805
+    ],
+    "operation": "join",
+    "name": "Outboard lip",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14.35,
+    "width": 80.85,
+    "height": 3.0,
+    "corner": [
+     -7.875,
+     0,
+     -77.805
+    ],
+    "operation": "join",
+    "name": "Shelf",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.0,
+    "width": 80.85,
+    "height": 6.0,
+    "corner": [
+     4.475,
+     0,
+     -75.805
+    ],
+    "operation": "join",
+    "name": "Bottom lip",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14.35,
+    "width": 12.25,
+    "height": 28,
+    "corner": [
+     -7.875,
+     80.35,
+     -20
+    ],
+    "operation": "join",
+    "name": "Pivot ear",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 14.0,
+    "height": 22.0,
+    "corner": [
+     -5,
+     35.324999999999996,
+     -89.805
+    ],
+    "operation": "cut",
+    "name": "USB opening",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8.0,
+    "width": 42.0,
+    "height": 76,
+    "corner": [
+     -11.875,
+     21.324999999999996,
+     -58
+    ],
+    "operation": "cut",
+    "name": "Back window",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6.5,
+    "width": 2.8,
+    "height": 34,
+    "corner": [
+     -3.25,
+     -1,
+     -17
+    ],
+    "operation": "cut",
+    "name": "Horn pocket",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7.5,
+    "height": 4.2,
+    "base": [
+     0,
+     -1,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "phone_cradle"
+    ],
+    "name": "Hub recess"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.5,
+    "height": 10.0,
+    "base": [
+     0,
+     -2,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "phone_cradle"
+    ],
+    "name": "Driver hole"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.6,
+    "height": 10.0,
+    "base": [
+     0,
+     -2,
+     6.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "phone_cradle"
+    ],
+    "name": "Horn pilot 0+"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.6,
+    "height": 10.0,
+    "base": [
+     0,
+     -2,
+     -6.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "phone_cradle"
+    ],
+    "name": "Horn pilot 0-"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.6,
+    "height": 10.0,
+    "base": [
+     0,
+     -2,
+     8.5
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "phone_cradle"
+    ],
+    "name": "Horn pilot 1+"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.6,
+    "height": 10.0,
+    "base": [
+     0,
+     -2,
+     -8.5
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "phone_cradle"
+    ],
+    "name": "Horn pilot 1-"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.6,
+    "height": 10.0,
+    "base": [
+     0,
+     -2,
+     11.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "phone_cradle"
+    ],
+    "name": "Horn pilot 2+"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.6,
+    "height": 10.0,
+    "base": [
+     0,
+     -2,
+     -11.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "phone_cradle"
+    ],
+    "name": "Horn pilot 2-"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.6,
+    "height": 10.0,
+    "base": [
+     0,
+     -2,
+     13.5
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "phone_cradle"
+    ],
+    "name": "Horn pilot 3+"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.6,
+    "height": 10.0,
+    "base": [
+     0,
+     -2,
+     -13.5
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "phone_cradle"
+    ],
+    "name": "Horn pilot 3-"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.6,
+    "height": 14.25,
+    "base": [
+     0,
+     79.35,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "phone_cradle"
+    ],
+    "name": "Pivot pilot"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4.5,
+    "width": 51.0,
+    "height": 13.894999999999996,
+    "corner": [
+     -8.875,
+     30.849999999999994,
+     26.305000000000007
+    ],
+    "operation": "cut",
+    "name": "Camera relief",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4.6,
+    "width": 1.7999999999999998,
+    "height": 36.394999999999996,
+    "corner": [
+     -2.3,
+     5.0,
+     3.805000000000007
+    ],
+    "operation": "cut",
+    "name": "Button channel",
+    "targets": [
+     "phone_cradle"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "phone_cradle",
+    "point": [
+     -7.875,
+     3.0,
+     -76.305
+    ]
+   }
+  },
+  {
+   "command": "file.export_step",
+   "params": {
+    "path": "/Users/ozten/Projects/YawPitchCameraHolder/cad/v3/parts/phone_cradle_iphone16pro.step"
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "/Users/ozten/Projects/YawPitchCameraHolder/cad/v3/parts/phone_cradle_iphone16pro.3mf",
+    "lay_on_print_faces": true
+   }
+  }
+ ]
+}

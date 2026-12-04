@@ -1,0 +1,70 @@
+{
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.0,
+    "height": 4.2,
+    "base": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "pivot_spacer",
+    "name": "Spacer sleeve"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.4,
+    "height": 6.2,
+    "base": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "pivot_spacer"
+    ],
+    "name": "Spacer bore"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "pivot_spacer",
+    "point": [
+     3.0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "file.export_step",
+   "params": {
+    "path": "/Users/ozten/Projects/YawPitchCameraHolder/cad/v3/parts/pivot_spacer.step"
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "/Users/ozten/Projects/YawPitchCameraHolder/cad/v3/parts/pivot_spacer.3mf",
+    "lay_on_print_faces": true
+   }
+  }
+ ]
+}
